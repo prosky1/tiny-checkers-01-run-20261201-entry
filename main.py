@@ -99,7 +99,7 @@ def choose(pos,legal,plies):
  if len(legal)==1:return legal[0]
  q=pos.split();s=0 if q[1]=="b" else 1;nc=int(q[2]) if len(q)>2 else 0
  mp={".":0,"b":1,"B":2,"w":3,"W":4};bd=[mp[c] for c in q[0]]
- global B;B=8000+(24-sum(map(bool,bd)))*350
+ global B;B=10000+(24-sum(map(bool,bd)))*400
  ms,_=gen(bd,s);ls=set(legal);cand=[m for m in ms if nm(m) in ls]
  if not cand:return legal[0]
  if len(cand)==1:return nm(cand[0])
